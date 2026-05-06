@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opticursor"
+version = "1.0.0"
+description = "Real-time eye-tracking desktop application for cursor control"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+  {name = "Traianos"}
+]
+dependencies = [
+    "opencv-python>=4.8.0",
+    "mediapipe>=0.10.9",
+    "pyautogui>=0.9.54",
+    "PyQt5>=5.15.10",
+    "filterpy>=1.4.5",
+    "numpy>=1.26.0",
+    "pynput>=1.7.6"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pyinstaller>=6.3.0"
+]
+
+[project.scripts]
+opticursor = "main:launch"
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = "-ra -q"
+testpaths = [
+    "tests",
+]
